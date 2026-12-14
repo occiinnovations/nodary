@@ -54,7 +54,7 @@ The program runs a server using FastAPI. When another script (terminal input, ev
    ```bash
    python -m pip install -r requirements.txt
    ```
-   
+
 2. Enable the WebSocket server in OBS (Tools -> WebSocket Server Settings) on port `4454`.
 3. Run your server file:
 
@@ -105,6 +105,24 @@ OBS_CONTROL_DICT = {
     ...
 }
 ```
+
+## CSV
+
+A feature I have decided to implement is a timestamp for every integer pushed to the main server.
+
+```python
+logfile = open("trigger_logs.csv", "a", encoding="utf-8")
+
+...
+
+logfile.write(
+        f"User triggered {num} at 
+        {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+```
+
+Using 'test.py' as a control system for the user, and 'mvp_connect.py' for LLMs, there are respective  timestamps indicating who sent an integer.
+
+Nodary automatically creates a new CSV called 'trigger_logs.csv" if not yet present, and appends timestamps to prevent overwriting.
 
 ## License
 
