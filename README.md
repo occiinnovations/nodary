@@ -36,11 +36,12 @@ Nodary/
 │   ├── main.py                    # central FastAPI control server
 │   └─ test.py                     # manual integer input 
 │
-├── .env                           # Create your own .env after cloning
+├── .env                           # Create your own .env after cloning, and use the template provided
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 └── requirements.txt
+└── trigger_logs.csv               # Created upon first integer sent
 ```
 
 ## How it Works
@@ -48,6 +49,24 @@ Nodary/
 The program runs a server using FastAPI. When another script (terminal input, eventlistener, etc) sends a single number to the server, it verifies if the integer is in a specific module dictionary and runs the associated function.
 
 ## Quick Start
+
+### .env Template
+
+Use this template before trying to run Nodary. Create a .env and paste it in.
+
+```txt
+my_API_PORT= enteryourport
+my_HOST= enteryourhost
+
+OBS_HOST= enterobshost
+OBS_PORT= enterobsport
+OBS_PASSWORD= "enteryourobspassword"
+
+LM_STUDIO_HOST= enterlmstudiohost 
+MASTER_KEY_PATH= "docs/masterkey.md"
+```
+
+### How to Use
 
 1. Download dependencies:
 
@@ -67,6 +86,8 @@ The program runs a server using FastAPI. When another script (terminal input, ev
    ```bash
    python src/test.py
    ```
+
+### LLM Setup
 
 Add the following entry to your client's `mcp.json` / `claude_desktop_config.json`:
 
@@ -88,7 +109,7 @@ Once it is added, run this:
    python src/lm_studio_module/mvp_connect.py
    ```
 
-### Example
+## Example of Dictionary
 
 ```python
 OBS_CONTROL_DICT = {
@@ -120,9 +141,9 @@ logfile.write(
         {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 ```
 
-Using 'test.py' as a control system for the user, and 'mvp_connect.py' for LLMs, there are respective  timestamps indicating who sent an integer.
+Using `test.py` as a control system for the user, and `mvp_connect.py` for LLMs, there are respective  timestamps indicating who sent an integer.
 
-Nodary automatically creates a new CSV called 'trigger_logs.csv" if not yet present, and appends timestamps to prevent overwriting.
+Nodary automatically creates a new CSV file called `trigger_logs.csv` if not yet present, and appends timestamps to prevent overwriting.
 
 ## License
 
