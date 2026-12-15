@@ -64,6 +64,8 @@ OBS_PASSWORD= "enteryourobspassword"
 
 LM_STUDIO_HOST= enterlmstudiohost 
 MASTER_KEY_PATH= "docs/masterkey.md"
+
+AUTHENTICATION_CODE = "enterapasscodeofchoice"
 ```
 
 ### How to Use
@@ -137,8 +139,7 @@ logfile = open("trigger_logs.csv", "a", encoding="utf-8")
 ...
 
 logfile.write(
-        f"User triggered {num} at 
-        {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f"User,{incoming_integer},REJECTED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 ```
 
 Using `test.py` as a control system for the user, and `mvp_connect.py` for LLMs, there are respective  timestamps indicating who sent an integer.
