@@ -13,8 +13,11 @@ import webots_module
 
 load_dotenv()
 
-# Initial Variables
+# Env Variables
 logfile = open("trigger_logs.csv", "a", encoding="utf-8")  # Opens a CSV File
+
+user_AUTH = os.getenv("AUTHENTICATION_CODE")
+AI_AUTH = os.getenv("LLM_AUTHENTICATION_CODE")
 
 my_host = os.getenv("my_HOST")
 my_port = int(os.getenv("my_API_PORT"))
@@ -35,15 +38,27 @@ MASTER_CONTROL_DICT = {
 @nodary_main.post("/{incoming_integer}/{incoming_passcode}")
 def catch_number(incoming_integer: int, incoming_passcode: str):
 
-    if incoming_passcode != os.getenv("AUTHENTICATION_CODE"):
+    if incoming_passcode != user_AUTH and incoming_passcode != AI_AUTH:
+
         logfile.write(
             f"User,{incoming_integer},REJECTED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        logfile.flush()
 
         return "Wrong!"
-    logfile.write(
-        f"User,{incoming_integer},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-    logfile.flush()
-    if incoming_integer in MASTER_CONTROL_DICT.keys():
+    if incoming_passcode == user_AUTH:
+        logfile.write(
+            f"User,{incoming_integer},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        logfile.flush()
+
+    if incoming_passcode == AI_AUTH:
+        logfile.write(
+            f"Model,{incoming_integer},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        logfile.flush()
+
+    if incoming_integer not in MASTER_CONTROL_DICT.keys():
+        return f"{incoming_integer} not found!"
+
+    elif incoming_integer in MASTER_CONTROL_DICT.keys():
         the_action = MASTER_CONTROL_DICT[incoming_integer]
 
         if callable(the_action):
