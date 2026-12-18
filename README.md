@@ -40,7 +40,7 @@ Nodary/
 ├── .gitignore
 ├── LICENSE
 ├── README.md
-└── requirements.txt
+├── requirements.txt
 └── trigger_logs.csv               # Created upon first integer sent
 ```
 
