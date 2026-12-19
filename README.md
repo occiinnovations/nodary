@@ -98,8 +98,10 @@ Add the following entry to your client's `mcp.json` / `claude_desktop_config.jso
   "mcpServers": {
     "nodary": {
       "command": "python",
-      "cwd": "/path/to/Nodary",
-      "args": ["src/lm_studio_module/mvp_connect.py"]
+      "args": [
+        "C:/path/to/Nodary/src/lm_studio_module/mvp_connect.py"
+      ],
+      "cwd": "C:/path/to/Nodary"
     }
   }
 }
