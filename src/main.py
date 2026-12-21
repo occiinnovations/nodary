@@ -41,25 +41,26 @@ def catch_number(incoming_integer: int, incoming_passcode: str):
     if incoming_passcode != user_AUTH and incoming_passcode != AI_AUTH:
 
         logfile.write(
-            f"User,{incoming_integer},REJECTED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f"User,{incoming_integer},REJECTED_PASSCODE,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
         return "Wrong!"
     if incoming_passcode == user_AUTH:
         logfile.write(
-            f"User,{incoming_integer},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f"User,{incoming_integer}{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
     if incoming_passcode == AI_AUTH:
         logfile.write(
-            f"Model,{incoming_integer},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f"LLM,{incoming_integer}{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
     if incoming_integer not in MASTER_CONTROL_DICT.keys():
+
         return f"{incoming_integer} not found!"
 
     elif incoming_integer in MASTER_CONTROL_DICT.keys():
-        the_action = MASTER_CONTROL_DICT[incoming_integer]
+        the_action = MASTER_CONTROL_DICT[incoming_integer][0]
 
         if callable(the_action):
             if incoming_integer in obs_module.OBS_CONTROL_DICT:
