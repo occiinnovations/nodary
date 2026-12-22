@@ -33,12 +33,14 @@ Nodary/
 │   │   ├── webots_controls.py     # dictionary of Webots function integers
 │   │   └── webots_functions.py    # Webots functions 
 │   │
-│   ├── main.py                    # central FastAPI control server
+│   ├─ cli.py 
+│   ├─ main.py                    # central FastAPI control server
 │   └─ test.py                     # manual integer input 
 │
 ├── .env                           # Create your own .env after cloning, and use the template provided
 ├── .gitignore
 ├── LICENSE
+├── pyproject.toml
 ├── README.md
 ├── requirements.txt
 └── trigger_logs.csv               # Created upon first integer sent
