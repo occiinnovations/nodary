@@ -35,6 +35,13 @@ MASTER_CONTROL_DICT = {
 }
 
 
+@nodary_main.post("/off/{incoming_passcode}")
+def turn_off(incoming_passcode: str):
+    if incoming_passcode == user_AUTH:
+        logfile.close()
+        os._exit(0)
+
+
 @nodary_main.post("/{incoming_integer}/{incoming_passcode}")
 def catch_number(incoming_integer: int, incoming_passcode: str):
 
