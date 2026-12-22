@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nodary-hub"
+version = "0.1.0"
+description = "A FastAPI-based project designed for controlling multiple softwares in one spot."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "obs-websocket-py",
+    "python-dotenv",
+    "pyautogui",
+    "requests",
+    "mcp",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["main", "test", "cli"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+nodary-hub = "cli:hub"
+nodary-4 = "cli:send"
+nodary-5 = "cli:send"
+nodary-6 = "cli:send"
+nodary-7 = "cli:send"
+nodary-8 = "cli:send"
+nodary-9 = "cli:send"
+nodary-32 = "cli:send"
