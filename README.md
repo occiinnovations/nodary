@@ -66,6 +66,7 @@ LM_STUDIO_HOST= enterlmstudiohost
 MASTER_KEY_PATH= "docs/masterkey.md"
 
 AUTHENTICATION_CODE = "enterapasscodeofchoice"
+LLM_AUTHENTICATION_CODE = "enterapasscodeofchoice"
 ```
 
 ### How to Use
@@ -133,15 +134,22 @@ OBS_CONTROL_DICT = {
 
 ## CSV
 
-A feature I have decided to implement is a timestamp for every integer pushed to the main server.
+A feature I have decided to implement is a timestamp for every integer pushed to the main server. Furthermore, utilizing tuples as the values for the dictionaries allows for more detailed logs.
 
 ```python
-logfile = open("trigger_logs.csv", "a", encoding="utf-8")
+# main.py partial snippet
+
+logfile = open("trigger_logs.csv", "a", encoding="utf-8")  # Opens CSV File
 
 ...
 
-logfile.write(
-            f"User,{incoming_integer},REJECTED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+if incoming_passcode == user_AUTH:
+    logfile.write(
+            f"User,{incoming_integer}{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+
+            # Example Structure
+            # CONTROL_DICT = { {int} : (function, "function")}
+
 ```
 
 Using `test.py` as a control system for the user, and `mvp_connect.py` for LLMs, there are respective  timestamps indicating who sent an integer.
