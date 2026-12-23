@@ -53,20 +53,21 @@ def catch_number(incoming_integer: int, incoming_passcode: str):
 
         return "Wrong!"
     if incoming_passcode == user_AUTH:
+        if incoming_integer not in MASTER_CONTROL_DICT.keys():
+            return f"{incoming_integer} not found!"
+
         logfile.write(
             f"User,{incoming_integer}{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
     if incoming_passcode == AI_AUTH:
+        if incoming_integer not in MASTER_CONTROL_DICT.keys():
+            return f"{incoming_integer} not found!"
         logfile.write(
             f"LLM,{incoming_integer}{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
-    if incoming_integer not in MASTER_CONTROL_DICT.keys():
-
-        return f"{incoming_integer} not found!"
-
-    elif incoming_integer in MASTER_CONTROL_DICT.keys():
+    if incoming_integer in MASTER_CONTROL_DICT.keys():
         the_action = MASTER_CONTROL_DICT[incoming_integer][0]
 
         if callable(the_action):
