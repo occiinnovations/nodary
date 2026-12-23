@@ -2,11 +2,16 @@ import requests
 from mcp.server.mcpserver import MCPServer
 import os
 from dotenv import load_dotenv
+from config import *
+from pathlib import Path
 
+load_current_config()
 load_dotenv()
 
+
 mcp = MCPServer("nodary")
-KEY = open(os.getenv("MASTER_KEY_PATH")).read()
+KEY = (Path(__file__).resolve().parent.parent /
+       "masterkey.md").read_text(encoding="utf-8")
 passcode = os.getenv("AUTHENTICATION_CODE")
 
 
