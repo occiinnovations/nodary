@@ -2,15 +2,15 @@ import os
 import sys
 from dotenv import load_dotenv
 import requests
+from config import *
 
 ENV_PATH = os.path.expanduser("~/.nodary.env")
+cfg = load_current_config
 
 
 def hub():
-    if not os.path.exists(ENV_PATH):
-        print(
-            f"Missing {ENV_PATH}. Create it using the .env template in the README.")
-        return
+
+    load_current_config()
 
     if len(sys.argv) > 1 and sys.argv[1] == "on":
         import main
@@ -21,6 +21,10 @@ def hub():
         port = os.getenv("my_API_PORT")
         password = os.getenv("AUTHENTICATION_CODE")
         requests.post(f"http://{host}:{port}/off/{password}")
+
+    elif len(sys.argv) > 1 and sys.argv[1] == "config":
+        edit_config_cli()
+        return
 
 
 def send():
