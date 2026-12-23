@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nodary-hub"
-version = "0.1.0"
+version = "0.1.1"
 description = "A FastAPI-based project designed for controlling multiple softwares in one spot."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -20,11 +20,14 @@ dependencies = [
 ]
 
 [tool.setuptools]
-package-dir = {"" = "src"}
-py-modules = ["main", "test", "cli"]
+package-dir = {"" = "src/nodary_hub"}
+py-modules = ["main", "test", "cli", "config"]
+
+[tool.setuptools.package-data]
+"*" = ["*.md"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src/nodary_hub"]
 
 [project.scripts]
 nodary-hub = "cli:hub"
