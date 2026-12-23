@@ -55,9 +55,23 @@ The program runs a server using FastAPI. When another script (terminal input, ev
 
 ## Quick Start
 
-### .env Template
+### Installation
 
-Use this template before trying to run Nodary. Create a .env and paste it in.
+You may install straight from pip.
+
+```bash
+pip install nodary-hub
+```
+
+### Config
+
+Run this block to open configs.
+
+```bash
+nodary-hub config
+```
+
+It follows a template similar to this. This template is also what should be used for development:
 
 ```txt
 my_API_PORT= enteryourport
@@ -76,23 +90,22 @@ LLM_AUTHENTICATION_CODE = "enterapasscodeofchoice"
 
 ### How to Use
 
-1. Download dependencies:
+1. After setting desired config, run this:
 
    ```bash
-   python -m pip install -r requirements.txt
+   nodary-hub on
    ```
 
-2. Enable the WebSocket server in OBS (Tools -> WebSocket Server Settings) on port `4454`.
-3. Run your server file:
+2. Run different integers by typing nodary-, then an integer that is valid:
 
    ```bash
-   python src/main.py
+   nodary-{int}
    ```
 
-4. Run the test script in a second terminal to trigger commands with keyboard integers:
+3. Run this to deactivate the server.
 
    ```bash
-   python src/test.py
+   nodary-hub off
    ```
 
 ### LLM Setup
@@ -105,7 +118,7 @@ Add the following entry to your client's `mcp.json` / `claude_desktop_config.jso
     "nodary": {
       "command": "python",
       "args": [
-        "C:/path/to/Nodary/src/lm_studio_module/mvp_connect.py"
+        "C:/path/to/Nodary/src/nodary_hub/lm_studio_module/mvp_connect.py"
       ],
       "cwd": "C:/path/to/Nodary"
     }
@@ -119,23 +132,44 @@ Once it is added, run this:
    python src/lm_studio_module/mvp_connect.py
    ```
 
-## Example of Dictionary
+## Usage of Dictionaries
+
+Each module in Nodary has a control dictionary of its own. This makes it easier to develop features and debug issues.
 
 ```python
-OBS_CONTROL_DICT = {
-    4: lambda client: client.connect(),
-    5: lambda client: client.disconnect(),
+PY_AUTO_GUI_CONTROL_DICT = {
+    25: (lambda: pyg.press('enter'), "enter"),
+    26: (lambda: pyg.press('f1'), "f1"),
 
-    6: requests.StartRecord(),
-    7: requests.StopRecord(),
+    27: (lambda: pyg.press('ctrl'), "ctrl"),
+    28: (lambda: pyg.press('ctrlleft'), "ctrlleft"),
+    29: (lambda: pyg.press('ctrlright'), "ctrlright"),
 
-    8: requests.SetCurrentProgramScene(sceneName="Scene"),
-    9: requests.SetCurrentProgramScene(sceneName="Scene 2"),
+    30: (lambda: pyg.press('alt'), "alt"),
+    31: (lambda: pyg.press('shift'), "shift"),
+    32: (lambda: pyg.press('win'), "win"),
 
-    10: obs_stuff.OBSscenes,  # Custom Function created to easily display all scenes in detail using GetSceneList() underneath
+    33: (lambda: pyg.press('up'), "up"),
+    34: (lambda: pyg.press('down'), "down"),
+    35: (lambda: pyg.press('right'), "right"),
+    36: (lambda: pyg.press('left'), "left")
+
     ...
+
 }
 ```
+
+Each dictionary across modules is then imported by one dictionary when 'nodary-on' is entered, as so:
+
+```python
+MASTER_CONTROL_DICT = {
+    **obs_module.OBS_CONTROL_DICT,
+    ** webots_module.WEBOTS_CONTROL_DICT,
+    ** pyautogui_module.PY_AUTO_GUI_CONTROL_DICT,
+}
+```
+
+Do note that the dictionaries use the syntax described in the CSV section below.
 
 ## CSV
 
