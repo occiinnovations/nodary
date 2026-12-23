@@ -15,7 +15,8 @@ Nodary/
 ├── docs/
 │   └── masterkey.md               # integer opcode reference key
 │
-├── src/
+├── src/nodary_hub
+│   │
 │   ├── lm_studio_module/
 │   │   └── mvp_connect.py         # MCP 
 │   │
@@ -34,10 +35,12 @@ Nodary/
 │   │   └── webots_functions.py    # Webots functions 
 │   │
 │   ├─ cli.py 
+│   ├─ config.py                  # Auto-generates and updates local .env settings
 │   ├─ main.py                    # central FastAPI control server
+│   ├─ masterkey.md               # Integer opcode reference key
 │   └─ test.py                     # manual integer input 
 │
-├── .env                           # Create your own .env after cloning, and use the template provided
+├── .env                           # Auto-generated on launch
 ├── .gitignore
 ├── LICENSE
 ├── pyproject.toml
