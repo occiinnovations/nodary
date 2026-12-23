@@ -12,8 +12,6 @@ Nodary will soon be having the project [churchswap](https://github.com/occiinnov
 Nodary/
 │
 ├── .github/
-├── docs/
-│   └── masterkey.md               # integer opcode reference key
 │
 ├── src/nodary_hub
 │   │
@@ -126,12 +124,6 @@ Add the following entry to your client's `mcp.json` / `claude_desktop_config.jso
 }
 ```
 
-Once it is added, run this:
-
-   ```bash
-   python src/lm_studio_module/mvp_connect.py
-   ```
-
 ## Usage of Dictionaries
 
 Each module in Nodary has a control dictionary of its own. This makes it easier to develop features and debug issues.
@@ -159,7 +151,7 @@ PY_AUTO_GUI_CONTROL_DICT = {
 }
 ```
 
-Each dictionary across modules is then imported by one dictionary when 'nodary-on' is entered, as so:
+Each dictionary across modules is then imported into one dictionary when 'nodary-hub on' is entered, as such:
 
 ```python
 MASTER_CONTROL_DICT = {
