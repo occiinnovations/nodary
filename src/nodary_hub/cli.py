@@ -47,4 +47,4 @@ def send():
     cmd = os.path.basename(sys.argv[0]).replace(".exe", "")
     num = cmd.split("-")[-1]
 
-    requests.post(f"http://{host}:{port}/{num}/{password}")
+    requests.post(f"http://{host}:{port}/{num}/{password}", timeout=10)

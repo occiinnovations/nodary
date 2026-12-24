@@ -19,7 +19,7 @@ passcode = os.getenv("AUTHENTICATION_CODE")
 def run(num: int) -> str:
     try:
         r = requests.post(
-            f'http://{os.getenv("my_HOST")}:{int(os.getenv("my_API_PORT"))}/{num}/{passcode}', timeout=5)
+            f'http://{os.getenv("my_HOST")}:{int(os.getenv("my_API_PORT"))}/{num}/{passcode}', timeout=10)
 
         return f"HTTP {r.status_code}"
     except Exception as e:

@@ -33,7 +33,7 @@ def save_config(updated):
 
 def edit_config_cli():
     current = load_current_config()
-    for env_key, placeholder in current:
+    for env_key, placeholder in current.items():
         print(f"{env_key}: {placeholder}")
 
     choice = input("\nEnter which one you'd like to change: ").strip()
