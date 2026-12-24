@@ -28,7 +28,7 @@ The password is NOT the number shown above.
 
 14 - Toggle Virtual Camera
 
-## Keybinds (25-62)
+## Keybinds (25-114)
 
 25 - Press Enter
 26 - Press F1
@@ -76,8 +76,62 @@ The password is NOT the number shown above.
 61 - Ctrl + Shift + S
 62 - Save (Ctrl + S)
 
-## Webots (80-82)
+63 - Press A
+64 - Press B
+65 - Press C
+66 - Press D
+67 - Press E
+68 - Press F
+69 - Press G
+70 - Press H
+71 - Press I
+72 - Press J
+73 - Press K
+74 - Press L
+75 - Press M
+76 - Press N
+77 - Press O
+78 - Press P
+79 - Press Q
+80 - Press R
+81 - Press S
+82 - Press T
+83 - Press U
+84 - Press V
+85 - Press W
+86 - Press X
+87 - Press Y
+88 - Press Z
 
-80 - Play Webots Simulation
-81 - Pause Webots Simulation
-82 - Reset Webots Simulation
+89 - Shift + A
+90 - Shift + B
+91 - Shift + C
+92 - Shift + D
+93 - Shift + E
+94 - Shift + F
+95 - Shift + G
+96 - Shift + H
+97 - Shift + I
+98 - Shift + J
+99 - Shift + K
+100 - Shift + L
+101 - Shift + M
+102 - Shift + N
+103 - Shift + O
+104 - Shift + P
+105 - Shift + Q
+106 - Shift + R
+107 - Shift + S
+108 - Shift + T
+109 - Shift + U
+110 - Shift + V
+111 - Shift + W
+112 - Shift + X
+113 - Shift + Y
+114 - Shift + Z
+
+## Webots (130-132)
+
+130 - Play Webots Simulation
+131 - Pause Webots Simulation
+132 - Reset Webots Simulation
