@@ -48,7 +48,7 @@ def catch_number(incoming_integer: int, incoming_passcode: str):
     if str(incoming_passcode) != str(user_AUTH) and str(incoming_passcode) != str(AI_AUTH):
 
         logfile.write(
-            f"UNAUTHORIZED_INPUT,{incoming_integer},REJECTED_PASSCODE,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f"UNAUTHORIZED_INPUT,{incoming_integer},REJECTED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
         return "Wrong!"
@@ -57,14 +57,14 @@ def catch_number(incoming_integer: int, incoming_passcode: str):
             return f"{incoming_integer} not found!"
 
         logfile.write(
-            f"User,{incoming_integer}{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f"USER,{incoming_integer},{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
     if str(incoming_passcode) == str(AI_AUTH):
         if incoming_integer not in MASTER_CONTROL_DICT.keys():
             return f"{incoming_integer} not found!"
         logfile.write(
-            f"LLM,{incoming_integer}{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f"LLM,{incoming_integer},{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
     if incoming_integer in MASTER_CONTROL_DICT.keys():
