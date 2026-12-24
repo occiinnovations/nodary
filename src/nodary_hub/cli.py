@@ -14,7 +14,7 @@ def hub():
         import main
 
     elif len(sys.argv) > 1 and sys.argv[1] == "off":
-        load_dotenv()
+        load_current_config()
         host = os.getenv("my_HOST")
         port = os.getenv("my_API_PORT")
         password = os.getenv("AUTHENTICATION_CODE")
@@ -40,7 +40,7 @@ def hub():
 
 
 def send():
-    load_dotenv()
+    load_current_config()
     host = os.getenv("my_HOST")
     port = os.getenv("my_API_PORT")
     password = os.getenv("AUTHENTICATION_CODE")

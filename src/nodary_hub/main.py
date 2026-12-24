@@ -48,7 +48,7 @@ def catch_number(incoming_integer: int, incoming_passcode: str):
     if str(incoming_passcode) != str(user_AUTH) and str(incoming_passcode) != str(AI_AUTH):
 
         logfile.write(
-            f"User,{incoming_integer},REJECTED_PASSCODE,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f"UNAUTHORIZED_INPUT,{incoming_integer},REJECTED_PASSCODE,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
         return "Wrong!"
