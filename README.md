@@ -85,6 +85,10 @@ AUTHENTICATION_CODE = "enterapasscodeofchoice"
 LLM_AUTHENTICATION_CODE = "enterapasscodeofchoice"
 ```
 
+### Masterkey Link
+
+View the full list of supported integer commands in the [Master Key Reference](src/nodary_hub/lm_studio_module/masterkey.md).
+
 ### How to Use
 
 1. After setting desired config, run this:

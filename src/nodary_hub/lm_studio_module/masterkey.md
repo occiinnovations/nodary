@@ -8,6 +8,8 @@ Format input strictly as 'int/password' (e.g. '6/5678').
 
 The password is NOT the number shown above.
 
+If you recieve "Success", continue using the password. If you recieve "Wrong", ask the user for the password again as it was likely changed.
+
 ## OBS (4-14)
 
 4 - connect to OBS
