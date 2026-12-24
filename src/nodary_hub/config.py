@@ -1,7 +1,10 @@
 from dotenv import load_dotenv, set_key
+from pathlib import Path
 import os
 
-ENV_FILE = ".env"
+ENV_DIR = Path.home() / ".nodary"
+ENV_DIR.mkdir(exist_ok=True)
+ENV_FILE = ENV_DIR / ".env"
 
 DEFAULTS = {
     "TIMEOUT_LEN": "10",
