@@ -19,6 +19,14 @@ dependencies = [
     "mcp",
 ]
 
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: OS Independent",
+]
+
+
 [tool.setuptools]
 package-dir = {"" = "src/nodary_hub"}
 py-modules = ["main", "test", "cli", "config"]
