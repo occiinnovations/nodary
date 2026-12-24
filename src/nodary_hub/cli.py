@@ -35,7 +35,7 @@ def hub():
         return
 
     elif len(sys.argv) > 1 and sys.argv[1] == "mcp":
-        from nodary_hub.lm_studio_module import mvp_connect
+        from lm_studio_module import mvp_connect
         return
 
 
