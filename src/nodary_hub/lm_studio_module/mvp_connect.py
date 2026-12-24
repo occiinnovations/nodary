@@ -28,7 +28,7 @@ def run(command: str) -> str:
         r = requests.post(
             f'http://{os.getenv("my_HOST")}:{int(os.getenv("my_API_PORT"))}/{command}', timeout=int(timeout_time or 10))
 
-        return f"HTTP {r.status_code}"
+        return f"HTTP {r.status_code}: {r.text}"
     except Exception as e:
         return f"Failed: {e}"
 

@@ -51,7 +51,7 @@ def catch_number(incoming_integer: int, incoming_passcode: str):
             f"UNAUTHORIZED_INPUT,{incoming_integer},REJECTED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
-        return "Wrong!"
+        return "Wrong Password!"
     if str(incoming_passcode) == str(user_AUTH):
         if incoming_integer not in MASTER_CONTROL_DICT.keys():
             return f"{incoming_integer} not found!"
@@ -72,9 +72,13 @@ def catch_number(incoming_integer: int, incoming_passcode: str):
 
         if callable(the_action):
             if incoming_integer in obs_module.OBS_CONTROL_DICT:
-                return the_action(obs_client)
-            return the_action()
+                RUNIT = the_action(obs_client)
+                return RUNIT if RUNIT is not None else "Success"
+            RUNIT = the_action()
+            return RUNIT if RUNIT is not None else "Success"
+
         obs_client.call(the_action)
+        return f"Success"
 
 
 uvicorn.run(nodary_main, host=my_host, port=my_port, access_log=False)
