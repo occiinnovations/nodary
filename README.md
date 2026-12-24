@@ -72,6 +72,8 @@ nodary-hub config
 It follows a template similar to this. This template is also what should be used for development:
 
 ```txt
+TIMEOUT_LEN = "10"
+
 my_API_PORT= enteryourport
 my_HOST= enteryourhost
 
@@ -108,20 +110,17 @@ LLM_AUTHENTICATION_CODE = "enterapasscodeofchoice"
 
 ### LLM Setup
 
-Add the following entry to your client's `mcp.json` / `claude_desktop_config.json`:
+After many iterations and debugging, the mcp system has become stable.
+
+Add the following setup to your LLM's `mcp.json` or wherever your json is stored. Ensure it is inside the mcpServers block.:
 
 ```json
-{
   "mcpServers": {
     "nodary": {
-      "command": "python",
-      "args": [
-        "C:/path/to/Nodary/src/nodary_hub/lm_studio_module/mvp_connect.py"
-      ],
-      "cwd": "C:/path/to/Nodary"
+      "command": "nodary-hub",
+      "args": ["mcp"]
     }
   }
-}
 ```
 
 ## Usage of Dictionaries
