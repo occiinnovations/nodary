@@ -26,6 +26,16 @@ def hub():
         edit_config_cli()
         return
 
+    elif len(sys.argv) > 1 and sys.argv[1] == "logs":
+        if not os.path.exists("trigger_logs.csv"):
+            print("No logs found yet.")
+            return
+        with open("trigger_logs.csv", "r", encoding="utf-8") as f:
+            lines = f.readlines()
+            for line in lines[-20:]:
+                print(line.strip())
+        return
+
 
 def send():
     load_dotenv()

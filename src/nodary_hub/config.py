@@ -32,7 +32,7 @@ def save_config(updated):
 
 
 def edit_config_cli():
-    current = load_current_config
+    current = load_current_config()
     for env_key, placeholder in current:
         print(f"{env_key}: {placeholder}")
 
