@@ -1,10 +1,8 @@
 import os
 import sys
-from dotenv import load_dotenv
 import requests
 from config import *
 
-ENV_PATH = os.path.expanduser("~/.nodary.env")
 cfg = load_current_config
 
 
@@ -34,6 +32,10 @@ def hub():
             lines = f.readlines()
             for line in lines[-20:]:
                 print(line.strip())
+        return
+
+    elif len(sys.argv) > 1 and sys.argv[1] == "mcp":
+        from nodary_hub.lm_studio_module import mvp_connect
         return
 
 
