@@ -4,6 +4,7 @@ import os
 ENV_FILE = ".env"
 
 DEFAULTS = {
+    "TIMEOUT_LEN": "10",
     "my_API_PORT": "8000",
     "my_HOST": "127.0.0.1",
     "OBS_HOST": "localhost",

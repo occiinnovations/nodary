@@ -11,6 +11,7 @@ load_current_config()
 mcp = MCPServer("nodary")
 KEY = (Path(__file__).resolve().parent.parent /
        "masterkey.md").read_text(encoding="utf-8")
+timeout_time = os.getenv("TIMEOUT_LEN")
 
 
 @mcp.tool(
@@ -25,7 +26,7 @@ def run(command: str) -> str:
 
     try:
         r = requests.post(
-            f'http://{os.getenv("my_HOST")}:{int(os.getenv("my_API_PORT"))}/{command}', timeout=10)
+            f'http://{os.getenv("my_HOST")}:{int(os.getenv("my_API_PORT"))}/{command}', timeout=timeout_time)
 
         return f"HTTP {r.status_code}"
     except Exception as e:

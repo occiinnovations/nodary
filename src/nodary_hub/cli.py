@@ -42,9 +42,11 @@ def send():
     host = os.getenv("my_HOST")
     port = os.getenv("my_API_PORT")
     password = os.getenv("AUTHENTICATION_CODE")
+    timeout_time = os.getenv('TIMEOUT_LEN')
 
     # Extracts the integer from the command name (e.g. "nodary-9.exe" -> "9")
     cmd = os.path.basename(sys.argv[0]).replace(".exe", "")
     num = cmd.split("-")[-1]
 
-    requests.post(f"http://{host}:{port}/{num}/{password}", timeout=10)
+    requests.post(
+        f"http://{host}:{port}/{num}/{password}", timeout=int(timeout_time))
