@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nodary-hub"
-version = "0.1.4"
+version = "0.1.4.1"
 description = "A FastAPI-based project designed for controlling multiple softwares in one spot."
 readme = "README.md"
 license = { file = "LICENSE" }
