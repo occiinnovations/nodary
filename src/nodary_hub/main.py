@@ -45,14 +45,14 @@ def turn_off(incoming_passcode: str):
 @nodary_main.post("/{incoming_integer}/{incoming_passcode}")
 def catch_number(incoming_integer: int, incoming_passcode: str):
 
-    if incoming_passcode != user_AUTH and incoming_passcode != AI_AUTH:
+    if str(incoming_passcode) != str(user_AUTH) and str(incoming_passcode) != str(AI_AUTH):
 
         logfile.write(
             f"User,{incoming_integer},REJECTED_PASSCODE,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
         return "Wrong!"
-    if incoming_passcode == user_AUTH:
+    if str(incoming_passcode) == str(user_AUTH):
         if incoming_integer not in MASTER_CONTROL_DICT.keys():
             return f"{incoming_integer} not found!"
 
@@ -60,7 +60,7 @@ def catch_number(incoming_integer: int, incoming_passcode: str):
             f"User,{incoming_integer}{MASTER_CONTROL_DICT[incoming_integer][1]},APPROVED,{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         logfile.flush()
 
-    if incoming_passcode == AI_AUTH:
+    if str(incoming_passcode) == str(AI_AUTH):
         if incoming_integer not in MASTER_CONTROL_DICT.keys():
             return f"{incoming_integer} not found!"
         logfile.write(
