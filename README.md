@@ -16,6 +16,7 @@ Nodary/
 ├── src/nodary_hub
 │   │
 │   ├── lm_studio_module/
+│   │   ├── masterkey.md           # Integer reference key
 │   │   └── mvp_connect.py         # MCP 
 │   │
 │   ├── obs_module/
@@ -35,7 +36,6 @@ Nodary/
 │   ├─ cli.py 
 │   ├─ config.py                  # Auto-generates and updates local .env settings
 │   ├─ main.py                    # central FastAPI control server
-│   ├─ masterkey.md               # Integer opcode reference key
 │   └─ test.py                     # manual integer input 
 │
 ├── .env                           # Auto-generated on launch
@@ -80,9 +80,6 @@ my_HOST= enteryourhost
 OBS_HOST= enterobshost
 OBS_PORT= enterobsport
 OBS_PASSWORD= "enteryourobspassword"
-
-LM_STUDIO_HOST= enterlmstudiohost 
-MASTER_KEY_PATH= "docs/masterkey.md"
 
 AUTHENTICATION_CODE = "enterapasscodeofchoice"
 LLM_AUTHENTICATION_CODE = "enterapasscodeofchoice"
