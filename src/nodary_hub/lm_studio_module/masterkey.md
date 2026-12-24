@@ -2,6 +2,12 @@
 
 This document shows every single function in Nodary. Use as reference.
 
+Recent upgrades require LLMs to send a password; if you do not have it OR the given password does not work, notify the user.
+
+Format input strictly as 'int/password' (e.g. '6/5678').
+
+The password is NOT the number shown above.
+
 ## OBS (4-14)
 
 4 - connect to OBS
