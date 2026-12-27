@@ -17,7 +17,7 @@ Nodary/
 │   │
 │   ├── lm_studio_module/
 │   │   ├── masterkey.md           # Integer reference key
-│   │   └── mvp_connect.py         # MCP 
+│   │   └── mcp_connect.py         # MCP 
 │   │
 │   ├── obs_module/
 │   │   ├── __init__.py
@@ -183,7 +183,7 @@ if incoming_passcode == user_AUTH:
 
 ```
 
-Using `test.py` as a control system for the user, and `mvp_connect.py` for LLMs, there are respective  timestamps indicating who sent an integer.
+Using `test.py` as a control system for the user, and `mcp_connect.py` for LLMs, there are respective  timestamps indicating who sent an integer.
 
 Nodary automatically creates a new CSV file called `trigger_logs.csv` if not yet present, and appends timestamps to prevent overwriting.
 
