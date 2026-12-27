@@ -3,8 +3,8 @@ import sys
 import requests
 from config import *
 
-cfg = load_current_config
-pastlogscount = int(os.getenv("PAST_LOGS_COUNT"))
+load_current_config()
+pastlogscount = int(os.getenv("PAST_LOGS_COUNT", "20"))
 
 
 def hub():

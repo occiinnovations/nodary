@@ -23,6 +23,11 @@ def load_current_config():
     if not os.path.exists(ENV_FILE):
         save_config(DEFAULTS)
     load_dotenv(ENV_FILE, override=True)
+
+    for env_key in DEFAULTS.keys():
+        if os.getenv(env_key) is None:
+            set_key(ENV_FILE, env_key, DEFAULTS[env_key])
+
     result = {}
     for env_key, placeholder in DEFAULTS.items():
         result[env_key] = os.getenv(env_key, placeholder)

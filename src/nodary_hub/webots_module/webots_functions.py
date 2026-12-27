@@ -10,7 +10,10 @@ the_post = f'http://{os.getenv("my_HOST")}:{os.getenv("my_API_PORT")}'
 
 
 def focus_webots():
-    win = pg.getWindowsWithTitle('.wbt')[0]
+    try:
+        win = pg.getWindowsWithTitle('.wbt')[0]
+    except:
+        return
     if win.isMinimized:
         win.restore()
         time.sleep(0.1)
