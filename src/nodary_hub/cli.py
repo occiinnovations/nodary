@@ -4,6 +4,7 @@ import requests
 from config import *
 
 cfg = load_current_config
+pastlogscount = int(os.getenv("PAST_LOGS_COUNT"))
 
 
 def hub():
@@ -30,7 +31,7 @@ def hub():
             return
         with open("trigger_logs.csv", "r", encoding="utf-8") as f:
             lines = f.readlines()
-            for line in lines[-20:]:
+            for line in lines[-pastlogscount:]:
                 print(line.strip())
         return
 

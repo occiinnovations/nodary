@@ -13,10 +13,9 @@ DEFAULTS = {
     "OBS_HOST": "localhost",
     "OBS_PORT": "4455",
     "OBS_PASSWORD": "changeme",
-    "LM_STUDIO_HOST": "localhost",
-    "MASTER_KEY_PATH": "docs/masterkey.md",
     "AUTHENTICATION_CODE": "1234",
     "LLM_AUTHENTICATION_CODE": "5678",
+    "PAST_LOGS_COUNT": "20"
 }
 
 
